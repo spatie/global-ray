@@ -38,3 +38,28 @@ jobs:
 
       - name: Execute integration tests
         run: vendor/bin/pest --testsuite="Integration"
+
+  loader:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    name: Loader - P8.4 - ${{ matrix.os }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Execute integration tests
+        run: vendor/bin/pest --testsuite="Integration"

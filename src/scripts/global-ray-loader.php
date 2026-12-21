@@ -41,15 +41,27 @@ class PharLoader
     {
         $composerPath = getcwd() . '/composer.json';
 
-        if (strpos($composerPath, 'valet') === false) {
+        if (strpos($composerPath, 'valet') === false || ! isset($_SERVER['HTTP_HOST'])) {
             return $composerPath;
         }
 
-        $valetConfig = json_decode(
-            file_get_contents(static::getConfigPath())
-        );
+        $configPath = static::getConfigPath();
+
+        if (! is_file($configPath) || ! is_readable($configPath)) {
+            return $composerPath;
+        }
+
+        $valetConfig = json_decode(file_get_contents($configPath));
+
+        if (! is_array($valetConfig->paths ?? null) || ! is_string($valetConfig->tld ?? null)) {
+            return $composerPath;
+        }
 
         foreach ($valetConfig->paths as $path) {
+            if (! is_string($path)) {
+                continue;
+            }
+
             $projectComposerPath = $path . '/' . str_replace('.' . $valetConfig->tld, '/', $_SERVER['HTTP_HOST']) . 'composer.json';
 
             if (file_exists($projectComposerPath)) {
@@ -62,8 +74,11 @@ class PharLoader
 
     public static function getConfigPath()
     {
-        $valetConfigPath = $_SERVER['HOME'] . '/.config/valet/config.json';
-        $herdConfigPath = $_SERVER['HOME'] . '/Library/Application Support/Herd/config/valet/config.json';
+        // Windows sets USERPROFILE instead of HOME, and web SAPIs may expose neither
+        $home = $_SERVER['HOME'] ?? $_SERVER['USERPROFILE'] ?? (getenv('HOME') ?: getenv('USERPROFILE')) ?: '';
+
+        $valetConfigPath = $home . '/.config/valet/config.json';
+        $herdConfigPath = $home . '/Library/Application Support/Herd/config/valet/config.json';
 
         return file_exists($herdConfigPath) ? $herdConfigPath : $valetConfigPath;
     }
