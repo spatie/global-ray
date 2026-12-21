@@ -45,9 +45,17 @@ class PharLoader
             return $composerPath;
         }
 
-        $valetConfig = json_decode(
-            file_get_contents(static::getConfigPath())
-        );
+        $configPath = static::getConfigPath();
+
+        if (! file_exists($configPath)) {
+            return $composerPath;
+        }
+
+        $valetConfig = json_decode(file_get_contents($configPath));
+
+        if (! isset($valetConfig->paths, $valetConfig->tld)) {
+            return $composerPath;
+        }
 
         foreach ($valetConfig->paths as $path) {
             $projectComposerPath = $path . '/' . str_replace('.' . $valetConfig->tld, '/', $_SERVER['HTTP_HOST']) . 'composer.json';
@@ -62,8 +70,11 @@ class PharLoader
 
     public static function getConfigPath()
     {
-        $valetConfigPath = $_SERVER['HOME'] . '/.config/valet/config.json';
-        $herdConfigPath = $_SERVER['HOME'] . '/Library/Application Support/Herd/config/valet/config.json';
+        // Windows sets USERPROFILE instead of HOME, and web SAPIs may expose neither
+        $home = $_SERVER['HOME'] ?? $_SERVER['USERPROFILE'] ?? (getenv('HOME') ?: getenv('USERPROFILE')) ?: '';
+
+        $valetConfigPath = $home . '/.config/valet/config.json';
+        $herdConfigPath = $home . '/Library/Application Support/Herd/config/valet/config.json';
 
         return file_exists($herdConfigPath) ? $herdConfigPath : $valetConfigPath;
     }
