@@ -2,6 +2,18 @@
 
 All notable changes to `global-ray` will be documented in this file.
 
+## 1.2.6 - 2026-12-21
+
+### What changed
+
+- Fix Windows/Herd warnings when HOME or Valet configuration is missing. The loader now falls back to USERPROFILE and environment variables, and skips invalid configuration while preserving valid Valet/Herd project detection (#86). Thanks @taufan759.
+- Separate loader tests from PHAR rebuilds and add native Windows/macOS loader checks alongside the PHP 7.4–8.6 Linux matrix.
+- Fix an order-dependent test failure caused by Pest 1 deprecations on PHP 8.4+ (#87).
+
+Fixes #85.
+
+**Full changelog**: https://github.com/spatie/global-ray/compare/1.2.5...1.2.6
+
 ## 1.2.5 - 2026-08-07
 
 ### What's Changed
@@ -20,7 +32,7 @@ All notable changes to `global-ray` will be documented in this file.
 
 ### What's Changed
 
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/global-ray/pull/73
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/global-ray/pull/73
 * Php 8.5 Support by @stevebauman in https://github.com/spatie/global-ray/pull/75
 
 **Full Changelog**: https://github.com/spatie/global-ray/compare/1.2.2...1.2.3
@@ -29,12 +41,12 @@ All notable changes to `global-ray` will be documented in this file.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/global-ray/pull/62
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/global-ray/pull/63
-* Bump actions/checkout from 3 to 5 by @dependabot[bot] in https://github.com/spatie/global-ray/pull/66
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/global-ray/pull/62
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/global-ray/pull/63
+* Bump actions/checkout from 3 to 5 by @dependabot\[bot\] in https://github.com/spatie/global-ray/pull/66
 * Update issue template by @AlexVanderbist in https://github.com/spatie/global-ray/pull/69
 * Added Symfony 8 support to all symfony/* packages. by @thecaliskan in https://github.com/spatie/global-ray/pull/71
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/global-ray/pull/70
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/global-ray/pull/70
 
 ### New Contributors
 
