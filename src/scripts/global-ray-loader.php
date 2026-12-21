@@ -41,23 +41,27 @@ class PharLoader
     {
         $composerPath = getcwd() . '/composer.json';
 
-        if (strpos($composerPath, 'valet') === false) {
+        if (strpos($composerPath, 'valet') === false || ! isset($_SERVER['HTTP_HOST'])) {
             return $composerPath;
         }
 
         $configPath = static::getConfigPath();
 
-        if (! file_exists($configPath)) {
+        if (! is_file($configPath) || ! is_readable($configPath)) {
             return $composerPath;
         }
 
         $valetConfig = json_decode(file_get_contents($configPath));
 
-        if (! isset($valetConfig->paths, $valetConfig->tld)) {
+        if (! is_array($valetConfig->paths ?? null) || ! is_string($valetConfig->tld ?? null)) {
             return $composerPath;
         }
 
         foreach ($valetConfig->paths as $path) {
+            if (! is_string($path)) {
+                continue;
+            }
+
             $projectComposerPath = $path . '/' . str_replace('.' . $valetConfig->tld, '/', $_SERVER['HTTP_HOST']) . 'composer.json';
 
             if (file_exists($projectComposerPath)) {
