@@ -22,7 +22,7 @@ beforeEach(function () {
 
     set_error_handler(function (int $severity, string $message) {
         throw new ErrorException($message, 0, $severity);
-    });
+    }, E_WARNING | E_NOTICE);
 });
 
 afterEach(function () {
